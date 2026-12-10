@@ -1,26 +1,27 @@
-# Formula Calculator — Software Requirements Specification
+# Formula Calculator SRS
 
-Laboratory work 4 · Variant 4
+SRS for formula calculator **Variant 4**
 
 ## 1. Purpose
+<img width="297" height="122" alt="image" src="https://github.com/user-attachments/assets/7d1f54c5-1ba5-4814-8d35-0c36e400789f" />
 
-The calculator runs in a terminal and computes the Variant 4 formula for a range of integers. This specification is for students using the program and developers who maintain or test it.
-
+The program is a user-friendly calculator of the above formula. It catch as possible more user errors and shows them with friendly interface. The interface is built on base of wireframes and arrange it under menus
 ### 1.1 Definitions
-
 | Term | Meaning |
 | --- | --- |
 | `x_start`, `x_end` | First value of x and the range limit, which is included if reached |
 | `step` | Amount added to x to get the next value |
 | `n` | Integer that sets how many terms or factors the formula uses |
 | `x`, `y` | Current input value and its result |
+### 1.2 System Overview
+It is console based calculator with interface applied through **std::cin** and **std::cout**; User does navigation through choosing number from 0. 0 is reserved for getting back: whether to switch one topper menu or do not read/write file. 
 
-### 1.2 System overview
 
-Enter the four parameters at the keyboard or load them from a text file. The calculator prints one result for each value of x in the range. You can save the results to a text file or enter new parameters and run it again.
+<img width="649" height="307" alt="image" src="https://github.com/user-attachments/assets/0e5725c2-6bc8-47e7-9228-25cc3622780a" />
+
+Above is an example menu of the program
 
 ### 1.3 References
-
 - Karina Melnyk, *Methodical Recommendation to Software Engineering Laboratory Practice*, NTU “KhPI”, 2026, Table 1.1 and Laboratory 4, pp. 51–54.
 - Laboratory 2, *Coding of Domain*, and Laboratory 3, *Planning of System Activities*. [Previous reports](https://github.com/Sinfolke/software-engineering-labs/tree/main/Report)
 - [Calculator source](https://github.com/Sinfolke/software-engineering-labs/tree/main/src) and [Lab 4 tracking issue](https://github.com/Sinfolke/software-engineering-labs/issues/8).
@@ -29,23 +30,31 @@ Enter the four parameters at the keyboard or load them from a text file. The cal
 
 ### 2.1 Product perspective
 
-The calculator runs locally. It takes keyboard input and shows messages in the terminal. It reads and writes local files. The program works offline and needs no database or network connection. It keeps results in memory during the session, so longer runs that produce more results use more memory.
+This is local-running, end-to-end complete implementation of formula calculator. It can be quickly and reliably used by plenty of users without losing understanding of it's high-level work.  
 
-### 2.2 Design and operational constraints
+### 2.2 System interfaces
 
-The program uses C++20 and builds with CMake 3.16 or later. One user works through the menus at a time. Relative file paths start from the current working directory, and the program uses your file permissions. After changing the parameters, run the calculation again before saving results for the new range.
+The program is built on standard CMake and C++ 14 versions. It can be reliably compiled on Unix or Windows based systems and run with no additional setup efforts. No shared libraries nor dependecies required: the program is completely standalone app. 
 
-### 2.3 Product functions
+### 2.3 User interfaces
 
 The program checks the parameters before calculating. It reports invalid input and tells you if it cannot open a file. You can correct the input and try again.
 
-### 2.4 User characteristics
+### 2.4 Hardware Interfaces
 
-You should know how to use a terminal and find a text file on your computer. The menus list the available choices, and the prompts name the values to enter.
+User must have a working keyboard and an OS environment.
 
-### 2.5 Assumptions and dependencies
+### 2.5 Software interfaces
 
-Each input must fit in the program's signed integer type. The program reserves the largest value of that type to mark missing input. It calculates results using double-precision floating-point arithmetic. A wide range or a large `n` can take a long time to process, use too much memory or exceed the numeric limits.
+The software does not interact with any external library explicitly. It interacts with C/C++ runtime (libstdc++/libc++) as the standard requirement of major source code compilers. 
+
+### 3. Product functions
+
+- input values from console or with file
+- Calculate formula's result
+- view step-by-step calculation
+- write output to file
+- catch errors and fix input
 
 ## 3. Specific requirements
 
