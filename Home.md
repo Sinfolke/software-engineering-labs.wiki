@@ -94,16 +94,20 @@ User should understand how to use terminal and terminal-based applications. They
 
 ### 3.2 Functional requirements
 
-| ID | Name | Description |
-| --- | --- | --- |
-| FR-1 | Data Input | The application must allow user to enter numerical values |
-| FR-2 | Validation | The application must validate user's data and avoid incorrect results |
-| FR-3 | Feedback   | The application must show user feedback on any success or failure of their actions with possible reason and recover options |
-| FR-4 | Calculation | The application must calculate the result according to exact required formula |
-| FR-5 | Mathematical failure | The application must show math failures or impossible operations and tell user where it went wrong |  
-| FR-6 | Repeated Calculation | The application must allow to be re-used repeatedly in one |
-| FR-7 | Interface            | The application must show easy-to-use, navigate and understand interface |
-| FR-8 | Termination          | The application must show cleanly it's work done and let to terminate cleanly |
+
+### Functional Requirements
+
+| ID | Title | Type | Priority | Source | Description | Preconditions | Inputs | Expected Result | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| FR-01 | Data Input | Functional | High | User | The system shall allow the user to enter numerical values required for the formula calculation. | The application is running and the data input option is selected. | `x_start`, `x_end`, `step`, `n` | Entered values are received and passed for validation. | 1. Request all required parameters.<br>2. Indicate the expected data type for each parameter.<br>3. Receive numerical values through the console.<br>4. Pass entered values for validation. |
+| FR-02 | Validation | Functional | High | User | The system shall validate user input to prevent calculations based on invalid data. | The user has entered the required parameters. | User-provided numerical values. | Valid data is accepted, while invalid data is rejected with an appropriate explanation. | 1. Verify the data type of each parameter.<br>2. Verify that values satisfy the permitted constraints.<br>3. Reject invalid input.<br>4. Allow the user to correct invalid values.<br>5. Prevent calculation until all required input is valid. |
+| FR-03 | Feedback | Functional | High | User | The system shall provide feedback regarding the success or failure of user actions, including possible reasons and recovery options. | The user has performed an action within the application. | User actions and operation results. | The user receives clear and relevant feedback regarding the performed action. | 1. Inform the user about successfully completed operations.<br>2. Display an appropriate message when an operation fails.<br>3. Explain the reason for failure whenever possible.<br>4. Provide available recovery options. |
+| FR-04 | Calculation | Functional | High | Customer | The system shall calculate results according to the specified mathematical formula and validated input parameters. | All required input parameters have been successfully validated. | `x_start`, `x_end`, `step`, `n` | The system calculates and displays the corresponding value of `y` for each applicable value of `x`. | 1. Begin calculation at `x_start`.<br>2. Calculate `y` according to the specified formula.<br>3. Increment `x` according to `step`.<br>4. Do not calculate values outside the specified range.<br>5. Include `x_end` if it is reached.<br>6. Display calculation results. |
+| FR-05 | Mathematical Failure Handling | Functional | High | User | The system shall detect and report mathematically undefined or impossible operations encountered during calculation. | The calculation process has been initiated. | Validated parameters and intermediate calculation values. | Mathematical failures are detected and reported without presenting invalid results as valid ones. | 1. Detect division by zero where applicable.<br>2. Detect operations outside their mathematical domains.<br>3. Detect non-finite calculation results.<br>4. Identify the failed operation and corresponding value of `x` whenever possible.<br>5. Handle failures without unexpected termination. |
+| FR-06 | Repeated Calculation | Functional | Medium | User | The system shall allow the user to perform multiple calculations within a single application session. | A calculation has been completed or interrupted. | User selection and new calculation parameters. | The user can initiate another calculation without restarting the application. | 1. Provide an option to perform another calculation.<br>2. Allow the user to enter new parameters.<br>3. Reset previous calculation state where necessary.<br>4. Perform the new calculation independently of previous calculations. |
+| FR-07 | User Interface | Functional | Medium | User | The system shall provide a console-based interface that allows the user to navigate and access available functionality. | The application has been launched. | Menu selections and user commands. | The user can navigate the application and access its functionality through the provided menus. | 1. Display available menu options.<br>2. Provide descriptive labels for each option.<br>3. Allow the user to select available operations.<br>4. Handle invalid menu selections.<br>5. Display input prompts and calculation results in a structured format. |
+| FR-08 | Termination | Functional | Medium | User | The system shall allow the user to terminate the application in a controlled manner. | The application is running. | User selection of the termination option. | The application completes its termination procedure and exits normally. | 1. Provide an exit option.<br>2. Recognize the user's termination request.<br>3. Display a termination message.<br>4. Release allocated resources where applicable.<br>5. Terminate without unexpected errors. |
+
 
 ### 3.3 Performance and capacity
 
