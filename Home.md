@@ -68,7 +68,16 @@ The app does not have any limitations. Changing programming language, changing a
 
 ### User characteristics
 
-The user must 
+User should understand how to use terminal and terminal-based applications. They must be able to follow briefly described instructions in **English**. An optional requirement is work with files. Understanding how to use OS is assumed.
+
+### Constraints, assumptions and dependencies
+
+| Short Meaning | Category | Description |
+| --- | --- | --- |
+| Formula Compliance | Constraints | The application must strictly follow the formula specified in the assignment. |
+| Programming Language | Constraints | The application must be implemented in C++. |
+| User Experience | Assumptions | Users are assumed to have basic knowledge of mathematics and computers. |
+| Operating System | Dependencies | The application requires a stable and supported operating system. |
 
 ## 3. Specific requirements
 
@@ -85,24 +94,20 @@ The user must
 
 ### 3.2 Functional requirements
 
-- **FR-01. Read keyboard input.** The calculator must ask for `step`, `n`, `x_start` and `x_end`. It must require a positive step and let the user correct an invalid range.
-- **FR-02. Read file input.** The calculator must accept four integers in the format above. It must reject input with missing values, extra values, entries that are not integers, or values outside the supported integer range. A file can specify a positive or negative step.
-- **FR-03. Check the parameters.** The calculator must require `n ≥ 2` and a nonzero step. A positive step requires `x_start ≤ x_end`. A negative step requires `x_start ≥ x_end`. If the endpoints are equal, the calculator must give one result.
-- **FR-04. Step through the range.** The calculator must start at `x_start` and add `step` to get each next value. It must include `x_end` if a step lands on it and stop before going past it.
-- **FR-05. Apply the Variant 4 formula.** The calculator must use the branch below that matches each value of x. Zero uses the nonnegative branch.
-- **FR-06. Show results.** The calculator must print each x and its result in the order it calculates them.
-- **FR-07. Save results.** After a calculation, the calculator must write the results to the chosen text file in the same order it printed them. It must report any file open or write error it detects.
-- **FR-08. Repeat or exit.** The calculator must let the user enter new parameters after a run or exit from a menu.
+| ID | Name | Description |
+| --- | --- | --- |
+| FR-1 | Data Input | The application must allow user to enter numerical values |
+| FR-2 | Validation | The application must validate user's data and avoid incorrect results |
+| FR-3 | Feedback   | The application must show user feedback on any success or failure of their actions with possible reason and recover options |
+| FR-4 | Calculation | The application must calculate the result according to exact required formula |
+| FR-5 | Mathematical failure | The application must show math failures or impossible operations and tell user where it went wrong |  
+| FR-6 | Repeated Calculation | The application must allow to be re-used repeatedly in one |
+| FR-7 | Interface            | The application must show easy-to-use, navigate and understand interface |
+| FR-8 | Termination          | The application must show cleanly it's work done and let to terminate cleanly |
 
-**Variant 4 expression**
-
-| Condition | Expression |
-| --- | --- |
-| x < 0 | y = ∑ (x + i)² + 5x, summing over i = 1, …, n |
-| x ≥ 0 | y = ∏ᵢ ∏ⱼ [i + x²/(i + j) − 3j], with i = 0, …, n and j = 1, …, n − 1 |
 ### 3.3 Performance and capacity
 
-If the calculator processes `m` values of x, it stores `m` results. Each negative x takes `n` terms to calculate. Each x that is zero or positive takes `(n + 1)(n − 1)` factors. The lab sets no target for speed or memory use.
+The calculation is quadratic in n for x ≥ 0 and linear in n for x < 0
 
 ### 3.4 Logical data storage
 
@@ -114,9 +119,8 @@ The input and output are separate plain-text files. The calculator keeps the cur
 | --- | --- |
 | Reliability | Check the parameters before calculating. Show input errors and report problems opening or writing files. |
 | Availability | Run locally as long as the executable, a terminal and any files needed for the operation are available. |
-| Security | Use the file permissions of the person running the program. Saving to an existing writable file replaces its contents. |
-| Maintainability | Keep the calculation code in a separate source module from the menus and file handling. |
-| Portability | Build with a C++20 compiler and CMake. Console clearing depends on the operating system. |
+| Maintainability | Keep code modular and split to functions |
+| Portability | C++ compiler does let porting to any OS and architecture supported and app is designed to |
 
 ### 3.6 Operating environment
 
