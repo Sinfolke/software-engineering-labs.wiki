@@ -1,7 +1,5 @@
 # Formula Calculator SRS
 
-SRS for formula calculator **Variant 4**
-
 ## 1. Purpose
 <img width="297" height="122" alt="image" src="https://github.com/user-attachments/assets/7d1f54c5-1ba5-4814-8d35-0c36e400789f" />
 
@@ -28,33 +26,49 @@ Above is an example menu of the program
 
 ## 2. Overall description
 
-### 2.1 Product perspective
+### Product perspective
 
 This is local-running, end-to-end complete implementation of formula calculator. It can be quickly and reliably used by plenty of users without losing understanding of it's high-level work.  
 
-### 2.2 System interfaces
+### System interfaces
 
-The program is built on standard CMake and C++ 14 versions. It can be reliably compiled on Unix or Windows based systems and run with no additional setup efforts. No shared libraries nor dependecies required: the program is completely standalone app. 
+The program is built on standard CMake and C++ 14 versions. It can be reliably compiled on Unix or Windows based systems and run with no additional setup efforts. No shared libraries nor dependencies required - the program is completely standalone app. 
 
-### 2.3 User interfaces
+### User interfaces
 
 The program checks the parameters before calculating. It reports invalid input and tells you if it cannot open a file. You can correct the input and try again.
 
-### 2.4 Hardware Interfaces
+### Hardware Interfaces
 
 User must have a working keyboard and an OS environment.
 
-### 2.5 Software interfaces
+### Software interfaces
 
 The software does not interact with any external library explicitly. It interacts with C/C++ runtime (libstdc++/libc++) as the standard requirement of major source code compilers. 
 
-### 3. Product functions
+### Communication Interfaces
+
+This app does not have outbound communication with network or other apps. 
+
+### Memory Constraints
+
+This app is expected to run smoothly and without visible issues under general-purpose system and hardware conditions. OS must not be under critical load when running. 
+
+### Design Constraints
+
+The app does not have any limitations. Changing programming language, changing architecture or porting to another platform is free to any developer.
+
+### Product functions
 
 - input values from console or with file
 - Calculate formula's result
 - view step-by-step calculation
 - write output to file
 - catch errors and fix input
+
+### User characteristics
+
+The user must 
 
 ## 3. Specific requirements
 
